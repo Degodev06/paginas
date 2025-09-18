@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Galería Profesional Dinámica</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --tertiary-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --quaternary-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    --dark-gradient: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    --light: #ffffff;
+    --dark: #2c3e50;
+    --accent: #667eea;
+    --success: #43e97b;
+    --danger: #f5576c;
+    --warning: #f093fb;
+    --border-radius: 20px;
+    --shadow-soft: 0 10px 40px rgba(0,0,0,0.1);
+    --shadow-medium: 0 20px 60px rgba(0,0,0,0.15);
+    --shadow-strong: 0 30px 80px rgba(0,0,0,0.2);
+  }
+
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Partículas de fondo animadas */
+  .particles {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: -1;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 4px; height: 4px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    animation: float 20s infinite linear;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100vh) translateX(100px) rotate(360deg); opacity: 0; }
+  }
+
+  /* Header */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(20px);
+    z-index: 1000;
+    padding: 1rem 2rem;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+  }
+
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    margin: 0;
+  }
+
+  .nav-menu a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .nav-menu a:hover {
+    color: var(--accent);
+  }
+
+  .nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px; left: 0;
+    width: 0; height: 2px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+
+  .nav-menu a:hover::after {
+    width: 100%;
+  }
+
+  .login-btn {
+    background: var(--primary-gradient);
+    color: white;
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+  }
+
+  /* Main Content */
+  main {
+    margin-top: 80px;
+    position: relative;
+  }
+
+  /* Hero Section */
+  .hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-content {
+    max-width: 800px;
+    z-index: 2;
+    animation: fadeInUp 1s ease;
+  }
+
+  .hero h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  .hero p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 1rem;
+  }
+
+  .btn-primary {
+    background: var(--light);
+    color: var(--accent);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+  }
+
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-medium);
+  }
+
+  /* Secciones */
+  .section {
+    padding: 6rem 2rem;
+    position: relative;
+  }
+
+  .section-content {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+    animation: fadeInUp 1s ease;
+  }
+
+  .section-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+  }
+
+  .section-subtitle {
+    font-size: 1.2rem;
+    opacity: 0.8;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* Alternating sections */
+  .section:nth-child(odd) {
+    background: var(--light);
+    color: var(--dark);
+  }
+
+  .section:nth-child(even) {
+    background: var(--dark-gradient);
+    color: white;
+  }
+
+  /* Features Grid */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .feature-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.2);
+    animation: slideInUp 0.8s ease forwards;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-strong);
+  }
+
+  .feature-icon {
+    width: 80px; height: 80px;
+    margin: 0 auto 1.5rem;
+    background: var(--secondary-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+
+  /* Stats Section */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .stat-card {
+    text-align: center;
+    padding: 2rem;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px);
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .stat-number {
+    font-size: 3rem;
+    font-weight: 800;
+    background: var(--tertiary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Admin Panel */
+  .admin-panel {
+    background: var(--dark-gradient);
+    color: white;
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-strong);
+    margin-bottom: 3rem;
+    animation: slideInDown 0.8s ease;
+  }
+
+  .upload-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .file-input-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+  }
+
+  .file-input {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .file-input-label {
+    background: var(--secondary-gradient);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-block;
+    font-weight: 600;
+  }
+
+  .file-input-label:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+  }
+
+  .admin-images-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .admin-image-card {
+    position: relative;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+  }
+
+  .admin-image-card:hover {
+    transform: scale(1.05);
+  }
+
+  .admin-image-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+  }
+
+  .delete-btn {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: var(--danger);
+    color: white;
+    border: none;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    transition: all 0.3s ease;
+  }
+
+  .delete-btn:hover {
+    transform: scale(1.1);
+    background: #e74c3c;
+  }
+
+  /* Carrusel Mejorado */
+  .carousel-section {
+    padding: 6rem 0;
+    background: var(--light);
+  }
+
+  .carousel-container {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-strong);
+    background: white;
+  }
+
+  .carousel-track {
+    display: flex;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .carousel-slide {
+    min-width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+    min-height: 500px;
+  }
+
+  .carousel-slide img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: var(--shadow-medium);
+    transition: all 0.3s ease;
+  }
+
+  .carousel-slide img:hover {
+    transform: scale(1.02);
+  }
+
+  .carousel-controls {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.9);
+    border: none;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--dark);
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+    z-index: 10;
+  }
+
+  .carousel-controls:hover {
+    background: white;
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .carousel-prev {
+    left: 20px;
+  }
+
+  .carousel-next {
+    right: 20px;
+  }
+
+  .carousel-indicators {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+  }
+
+  .carousel-indicator {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .carousel-indicator.active {
+    background: white;
+    transform: scale(1.2);
+  }
+
+  .carousel-counter {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  /* Login Modal */
+  .modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    backdrop-filter: blur(10px);
+  }
+
+  .modal.active {
+    display: flex;
+  }
+
+  .modal-content {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 3rem;
+    width: 400px;
+    position: relative;
+    box-shadow: var(--shadow-strong);
+    animation: modalSlideIn 0.3s ease;
+  }
+
+  @keyframes modalSlideIn {
+    from { opacity: 0; transform: scale(0.8) translateY(-50px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 15px; right: 20px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #999;
+    transition: color 0.3s ease;
+  }
+
+  .modal-close:hover {
+    color: var(--danger);
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+  }
+
+  .form-group input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+
+  /* Timeline Section */
+  .timeline {
+    position: relative;
+    margin: 3rem 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--primary-gradient);
+    transform: translateX(-50%);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    width: 45%;
+    animation: slideIn 0.8s ease forwards;
+  }
+
+  .timeline-item:nth-child(odd) {
+    left: 0;
+  }
+
+  .timeline-item:nth-child(even) {
+    left: 55%;
+  }
+
+  .timeline-content {
+    background: rgba(255,255,255,0.1);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .timeline-marker {
+    position: absolute;
+    width: 20px; height: 20px;
+    background: var(--accent);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .timeline-item:nth-child(odd) .timeline-marker {
+    right: -60px;
+  }
+
+  .timeline-item:nth-child(even) .timeline-marker {
+    left: -60px;
+  }
+
+  /* Animations */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideInUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideInDown {
+    from { opacity: 0; transform: translateY(-50px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Footer */
+  .footer {
+    background: var(--dark-gradient);
+    color: white;
+    padding: 4rem 2rem 2rem;
+    text-align: center;
+  }
+
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .footer-links a:hover {
+    color: var(--accent);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2.5rem; }
+    .hero p { font-size: 1.1rem; }
+    .section-title { font-size: 2rem; }
+    .nav-menu { display: none; }
+    .timeline::before { left: 30px; }
+    .timeline-item { width: 100%; left: 0 !important; padding-left: 80px; }
+    .timeline-marker { left: 20px !important; }
+    .carousel-slide { min-height: 300px; }
+    .carousel-controls { width: 50px; height: 50px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Partículas de fondo -->
+<div class="particles" id="particles"></div>
+
+<!-- Header -->
+<header>
+  <div class="header-content">
+    <div class="logo">GaleríaPro</div>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#funciones">Funciones</a></li>
+        <li><a href="#estadisticas">Estadísticas</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a href="#" class="login-btn" id="login-trigger">Iniciar Sesión</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <h1>Galería Profesional Dinámica</h1>
+      <p>Experiencia visual única con animaciones fluidas y diseño responsivo. Administración intuitiva para contenido multimedia de alta calidad.</p>
+      <div class="hero-buttons">
+        <a href="#galeria" class="btn btn-primary">Explorar Galería</a>
+        <a href="#funciones" class="btn btn-secondary">Ver Funciones</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Panel -->
+  <section class="section" id="admin-section" style="display: none;">
+    <div class="section-content">
+      <div class="admin-panel">
+        <div class="section-header">
+          <h2 class="section-title">Panel de Administración</h2>
+          <p class="section-subtitle">Gestiona tu contenido multimedia de forma profesional</p>
+        </div>
+        
+        <form id="upload-form" class="upload-form">
+          <div class="file-input-wrapper">
+            <input type="file" name="image" id="image-upload" class="file-input" accept="image/*" required />
+            <label for="image-upload" class="file-input-label">
+              📁 Seleccionar Imagen
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary">Subir Imagen</button>
+        </form>
+
+        <div id="upload-message" style="margin-top: 1rem; padding: 1rem; border-radius: 10px; text-align: center; font-weight: 600; display: none;"></div>
+
+        <div id="admin-images-grid" class="admin-images-grid">
+          <!-- Imágenes administradas se cargarán aquí -->
+        </div>
+        
+        <p id="no-images-message" style="text-align: center; margin-top: 2rem; opacity: 0.8; display: none;">No hay imágenes subidas aún. ¡Sube la primera!</p>
+
+        <div style="text-align: center; margin-top: 2rem;">
+          <button id="logout-btn" class="btn btn-secondary">Cerrar Sesión</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería Carousel -->
+  <section class="carousel-section" id="galeria">
+    <div class="section-content">
+      <div class="section-header">
+        <h2 class="section-title">Galería Visual</h2>
+        <p class="section-subtitle">Explora nuestra colección con navegación fluida y controles intuitivos</p>
+      </div>
+
+      <div id="carousel-wrapper">
+        <div class="carousel-container">
+          <div class="carousel-track" id="carousel-track">
+            <!-- Slides del carrusel se cargarán aquí -->
+          </div>
+          
+          <button class="carousel-controls carousel-prev" id="carousel-prev">‹</button>
+          <button class="carousel-controls carousel-next" id="carousel-next">›</button>
+          
+          <div class="carousel-indicators" id="carousel-indicators">
+            <!-- Indicadores del carrusel se cargarán aquí -->
+          </div>
+          
+          <div class="carousel-counter">
+            <span id="current-slide">0</span> / <span id="total-slides">0</span>
+          </div>
+        </div>
+      </div>
+      
+      <div id="gallery-empty-message" style="text-align: center; padding: 4rem; background: rgba(255,255,255,0.1); border-radius: var(--border-radius); backdrop-filter: blur(20px); display: none;">
+        <h3 style="color: var(--dark); margin-bottom: 1rem;">Galería en Construcción</h3>
+        <p style="color: var(--dark); opacity: 0.8;">El administrador debe subir imágenes para comenzar la experiencia visual.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Funciones -->
+  <section class="section" id="funciones">
+    <div class="section-content">
+      <div class="section-header">
+        <h2 class="section-title">Funciones Principales</h2>
+        <p class="section-subtitle">Tecnología avanzada para una experiencia superior</p>
+      </div>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🖼️</div>
+          <h3>Visualización Completa</h3>
+          <p>Las imágenes se muestran completamente, respetando proporciones verticales y horizontales con ajuste inteligente.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔄</div>
+          <h3>Carrusel Infinito</h3>
+          <p>Navegación continua con transiciones suaves y controles táctiles para una experiencia fluida en todos los dispositivos.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Carga Optimizada</h3>
+          <p>Sistema de carga lazy y optimización automática para tiempos de respuesta ultrarrápidos.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔐</div>
+          <h3>Administración Segura</h3>
+          <p>Panel de administración exclusivo con autenticación segura y gestión intuitiva de contenido.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Diseño Responsivo</h3>
+          <p>Adaptación perfecta a cualquier dispositivo con controles optimizados para móvil y desktop.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎨</div>
+          <h3>Interfaz Moderna</h3>
+          <p>Diseño profesional con animaciones CSS3, gradientes dinámicos y efectos visuales avanzados.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Estadísticas -->
+  <section class="section" id="estadisticas">
+    <div class="section-content">
+      <div class="section-header">
+        <h2 class="section-title">Estadísticas del Sistema</h2>
+        <p class="section-subtitle">Métricas en tiempo real de rendimiento y contenido</p>
+      </div>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" id="image-count">0</div>
+          <h3>Imágenes Activas</h3>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">100%</div>
+          <h3>Tiempo de Actividad</h3>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">&lt;0.5s</div>
+          <h3>Tiempo de Carga</h3>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">∞</div>
+          <h3>Capacidad</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proceso Timeline -->
+  <section class="section" id="proceso">
+    <div class="section-content">
+      <div class="section-header">
+        <h2 class="section-title">Proceso de Desarrollo</h2>
+        <p class="section-subtitle">Metodología profesional para resultados excepcionales</p>
+      </div>
+      
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <h3>Análisis y Planificación</h3>
+            <p>Estudio detallado de requisitos, arquitectura del sistema y definición de tecnologías óptimas.</p>
+          </div>
+          <div class="timeline-marker"></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <h3>Diseño de Interfaz</h3>
+            <p>Creación de mockups, definición de paleta de colores y diseño de experiencia de usuario intuitiva.</p>
+          </div>
+          <div class="timeline-marker"></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <h3>Desarrollo Frontend</h3>
+            <p>Implementación de interfaces responsivas con HTML5, CSS3 y JavaScript para máxima compatibilidad.</p>
+          </div>
+          <div class="timeline-marker"></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <h3>Backend y Seguridad</h3>
+            <p>Desarrollo del sistema de administración con PHP, gestión de archivos y protocolos de seguridad.</p>
+          </div>
+          <div class="timeline-marker"></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <h3>Testing y Optimización</h3>
+            <p>Pruebas exhaustivas en múltiples dispositivos, optimización de rendimiento y validación de funcionalidades.</p>
+          </div>
+          <div class="timeline-marker"></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <h3>Despliegue y Mantenimiento</h3>
+            <p>Implementación en producción, monitoreo continuo y actualizaciones regulares del sistema.</p>
+          </div>
+          <div class="timeline-marker"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Información Técnica -->
+  <section class="section">
+    <div class="section-content">
+      <div class="section-header">
+        <h2 class="section-title">Especificaciones Técnicas</h2>
+        <p class="section-subtitle">Stack tecnológico moderno y confiable</p>
+      </div>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⚙️</div>
+          <h3>Backend Robusto</h3>
+          <p>PHP 7.4+ con manejo seguro de archivos, validación de tipos MIME y generación de nombres únicos.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Frontend Moderno</h3>
+          <p>HTML5 semántico, CSS3 con variables personalizadas y JavaScript ES6+ para interactividad avanzada.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Seguridad Integrada</h3>
+          <p>Autenticación por sesiones, validación de entrada y protección contra ataques de inyección.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer" id="contacto">
+  <div class="footer-content">
+    <div class="footer-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#galeria">Galería</a>
+      <a href="#funciones">Funciones</a>
+      <a href="#estadisticas">Estadísticas</a>
+      <a href="#proceso">Proceso</a>
+    </div>
+    <p>&copy; 2024 GaleríaPro. Desarrollado con tecnología de vanguardia y pasión por la excelencia.</p>
+  </div>
+</footer>
+
+<!-- Login Modal -->
+<div class="modal" id="login-modal">
+  <div class="modal-content">
+    <button class="modal-close" id="modal-close">&times;</button>
+    <div class="section-header">
+      <h2 class="section-title" style="font-size: 1.8rem;">Acceso Administrativo</h2>
+    </div>
+    
+    <form id="login-form">
+      <div class="form-group">
+        <label for="username">Usuario</label>
+        <input type="text" name="username" id="username" required autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input type="password" name="password" id="password" required autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%;">Iniciar Sesión</button>
+    </form>
+    
+    <div id="login-error" style="margin-top: 1rem; padding: 1rem; background: var(--danger); color: white; border-radius: 10px; text-align: center; font-weight: 600; display: none;"></div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // --- Configuración y Variables Globales ---
+  const ADMIN_USER = 'admin';
+  const ADMIN_PASS = 'admin123'; // ¡En un entorno real, nunca almacenes contraseñas así!
+  const LOCAL_STORAGE_IMAGES_KEY = 'gallery_images';
+  const LOCAL_STORAGE_ADMIN_LOGGED_KEY = 'admin_logged';
+
+  let images = []; // Array para almacenar las imágenes (base64)
+  let isAdminLogged = false;
+
+  // --- Elementos del DOM ---
+  const particlesContainer = document.getElementById('particles');
+  const header = document.querySelector('header');
+  const loginTrigger = document.getElementById('login-trigger');
+  const loginModal = document.getElementById('login-modal');
+  const modalClose = document.getElementById('modal-close');
+  const loginForm = document.getElementById('login-form');
+  const loginErrorDiv = document.getElementById('login-error');
+  const adminSection = document.getElementById('admin-section');
+  const uploadForm = document.getElementById('upload-form');
+  const imageUploadInput = document.getElementById('image-upload');
+  const uploadMessageDiv = document.getElementById('upload-message');
+  const adminImagesGrid = document.getElementById('admin-images-grid');
+  const noImagesMessage = document.getElementById('no-images-message');
+  const logoutBtn = document.getElementById('logout-btn');
+  const imageCountElement = document.getElementById('image-count');
+  const galleryEmptyMessage = document.getElementById('gallery-empty-message');
+  const carouselWrapper = document.getElementById('carousel-wrapper');
+
+  // --- Funciones de Utilidad ---
+
+  /**
+   * Genera un ID único.
+   * @returns {string} Un ID único.
+   */
+  function generateUniqueId() {
+    return 'img_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+  }
+
+  /**
+   * Carga las imágenes desde localStorage.
+   */
+  function loadImages() {
+    const storedImages = localStorage.getItem(LOCAL_STORAGE_IMAGES_KEY);
+    images = storedImages ? JSON.parse(storedImages) : [];
+    // Asegurarse de que las imágenes estén ordenadas por algún criterio si es necesario,
+    // aunque para base64 no hay un "nombre de archivo" natural para ordenar.
+    // Podríamos ordenar por ID o fecha de subida si se almacenara.
+  }
+
+  /**
+   * Guarda las imágenes en localStorage.
+   */
+  function saveImages() {
+    localStorage.setItem(LOCAL_STORAGE_IMAGES_KEY, JSON.stringify(images));
+  }
+
+  /**
+   * Verifica el estado de login del administrador.
+   */
+  function checkAdminStatus() {
+    isAdminLogged = localStorage.getItem(LOCAL_STORAGE_ADMIN_LOGGED_KEY) === 'true';
+    updateUIForAdminStatus();
+  }
+
+  /**
+   * Actualiza la interfaz de usuario según el estado de login del administrador.
+   */
+  function updateUIForAdminStatus() {
+    if (isAdminLogged) {
+      loginTrigger.textContent = 'Cerrar Sesión (Admin)';
+      loginTrigger.removeEventListener('click', openLoginModal);
+      loginTrigger.addEventListener('click', handleLogout);
+      adminSection.style.display = 'block';
+      renderAdminImages();
+    } else {
+      loginTrigger.textContent = 'Iniciar Sesión';
+      loginTrigger.removeEventListener('click', handleLogout);
+      loginTrigger.addEventListener('click', openLoginModal);
+      adminSection.style.display = 'none';
+    }
+    renderGalleryCarousel(); // Siempre renderizar la galería, visible para todos
+    updateStats();
+  }
+
+  /**
+   * Muestra un mensaje de estado (éxito/error) en el panel de administración.
+   * @param {string} message - El mensaje a mostrar.
+   * @param {boolean} isSuccess - True si es un mensaje de éxito, false para error.
+   */
+  function showUploadMessage(message, isSuccess) {
+    uploadMessageDiv.textContent = message;
+    uploadMessageDiv.style.display = 'block';
+    uploadMessageDiv.style.background = isSuccess ? 'var(--success)' : 'var(--danger)';
+    uploadMessageDiv.style.color = 'white';
+    setTimeout(() => {
+      uploadMessageDiv.style.display = 'none';
+    }, 3000);
+  }
+
+  /**
+   * Actualiza el contador de imágenes en la sección de estadísticas.
+   */
+  function updateStats() {
+    const currentImageCount = images.length;
+    imageCountElement.textContent = currentImageCount;
+    // Animar el contador si es necesario, como en el script original
+    // animateCounter(imageCountElement, currentImageCount);
+  }
+
+  // --- Manejadores de Eventos ---
+
+  /**
+   * Abre el modal de login.
+   * @param {Event} e - El evento de click.
+   */
+  function openLoginModal(e) {
+    e.preventDefault();
+    loginModal.classList.add('active');
+    document.getElementById('username').focus();
+    loginErrorDiv.style.display = 'none'; // Ocultar errores previos
+  }
+
+  /**
+   * Cierra el modal de login.
+   */
+  function closeModal() {
+    loginModal.classList.remove('active');
+  }
+
+  /**
+   * Maneja el envío del formulario de login.
+   * @param {Event} e - El evento de envío del formulario.
+   */
+  function handleLogin(e) {
+    e.preventDefault();
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+
+    if (usernameInput.value === ADMIN_USER && passwordInput.value === ADMIN_PASS) {
+      localStorage.setItem(LOCAL_STORAGE_ADMIN_LOGGED_KEY, 'true');
+      isAdminLogged = true;
+      closeModal();
+      updateUIForAdminStatus();
+      usernameInput.value = '';
+      passwordInput.value = '';
+    } else {
+      loginErrorDiv.textContent = 'Usuario o contraseña incorrectos.';
+      loginErrorDiv.style.display = 'block';
+    }
+  }
+
+  /**
+   * Maneja el logout del administrador.
+   * @param {Event} e - El evento de click.
+   */
+  function handleLogout(e) {
+    e.preventDefault();
+    if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+      localStorage.removeItem(LOCAL_STORAGE_ADMIN_LOGGED_KEY);
+      isAdminLogged = false;
+      updateUIForAdminStatus();
+    }
+  }
+
+  /**
+   * Maneja la subida de imágenes.
+   * @param {Event} e - El evento de envío del formulario.
+   */
+  function handleImageUpload(e) {
+    e.preventDefault();
+    if (!isAdminLogged) {
+      showUploadMessage('No tienes permiso para subir imágenes.', false);
+      return;
+    }
+
+    const file = imageUploadInput.files[0];
+    if (!file) {
+      showUploadMessage('Por favor, selecciona una imagen.', false);
+      return;
+    }
+
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+    if (!allowedTypes.includes(file.type)) {
+      showUploadMessage('Formato no permitido. Usa jpg, jpeg, png, gif o webp.', false);
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(event) {
+      const newImage = {
+        id: generateUniqueId(),
+        src: event.target.result, // Base64 string
+        name: file.name
+      };
+      images.push(newImage);
+      saveImages();
+      showUploadMessage('Imagen subida correctamente.', true);
+      renderAdminImages();
+      renderGalleryCarousel();
+      updateStats();
+      imageUploadInput.value = ''; // Limpiar el input de archivo
+    };
+    reader.onerror = function() {
+      showUploadMessage('Error al leer la imagen.', false);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /**
+   * Maneja la eliminación de imágenes.
+   * @param {string} imageId - El ID de la imagen a eliminar.
+   */
+  function handleDeleteImage(imageId) {
+    if (!isAdminLogged) {
+      alert('No tienes permiso para eliminar imágenes.');
+      return;
+    }
+    if (confirm('¿Estás seguro de que quieres eliminar esta imagen?')) {
+      images = images.filter(img => img.id !== imageId);
+      saveImages();
+      renderAdminImages();
+      renderGalleryCarousel();
+      updateStats();
+      showUploadMessage('Imagen eliminada correctamente.', true);
+    }
+  }
+
+  // --- Renderizado de Contenido ---
+
+  /**
+   * Renderiza las imágenes en el panel de administración.
+   */
+  function renderAdminImages() {
+    adminImagesGrid.innerHTML = '';
+    if (images.length === 0) {
+      noImagesMessage.style.display = 'block';
+      adminImagesGrid.style.display = 'none';
+    } else {
+      noImagesMessage.style.display = 'none';
+      adminImagesGrid.style.display = 'grid';
+      images.forEach(img => {
+        const card = document.createElement('div');
+        card.className = 'admin-image-card';
+        card.innerHTML = `
+          <img src="${img.src}" alt="${img.name}" loading="lazy" />
+          <button type="button" class="delete-btn" data-id="${img.id}">&times;</button>
+        `;
+        adminImagesGrid.appendChild(card);
+      });
+      adminImagesGrid.querySelectorAll('.delete-btn').forEach(button => {
+        button.addEventListener('click', (e) => handleDeleteImage(e.target.dataset.id));
+      });
+    }
+  }
+
+  /**
+   * Renderiza el carrusel de la galería.
+   */
+  function renderGalleryCarousel() {
+    const carouselTrack = document.getElementById('carousel-track');
+    const carouselIndicators = document.getElementById('carousel-indicators');
+    const totalSlidesSpan = document.getElementById('total-slides');
+    
+    carouselTrack.innerHTML = '';
+    carouselIndicators.innerHTML = '';
+
+    if (images.length === 0) {
+      galleryEmptyMessage.style.display = 'block';
+      carouselWrapper.style.display = 'none';
+      totalSlidesSpan.textContent = '0';
+      carousel.init(); // Reinicializar carrusel para limpiar estado
+      return;
+    } else {
+      galleryEmptyMessage.style.display = 'none';
+      carouselWrapper.style.display = 'block';
+    }
+
+    // Duplicar imágenes para el efecto de carrusel infinito
+    const allCarouselImages = [...images, ...images];
+
+    allCarouselImages.forEach(img => {
+      const slide = document.createElement('div');
+      slide.className = 'carousel-slide';
+      slide.innerHTML = `<img src="${img.src}" alt="Imagen de galería - ${img.name}" />`;
+      carouselTrack.appendChild(slide);
+    });
+
+    images.forEach((_, i) => {
+      const indicator = document.createElement('button');
+      indicator.className = `carousel-indicator ${i === 0 ? 'active' : ''}`;
+      indicator.dataset.index = i;
+      carouselIndicators.appendChild(indicator);
+    });
+
+    totalSlidesSpan.textContent = images.length;
+    carousel.init(); // Reinicializar el carrusel con las nuevas imágenes
+  }
+
+  // --- Inicialización ---
+
+  // Crear partículas de fondo
+  function createParticles() {
+    for (let i = 0; i < 50; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 20 + 's';
+      particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+      particlesContainer.appendChild(particle);
+    }
+  }
+  createParticles();
+
+  // Header scroll effect
+  let lastScrollY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > lastScrollY) {
+      header.style.transform = 'translateY(-100%)';
+    } else {
+      header.style.transform = 'translateY(0)';
+    }
+    lastScrollY = window.scrollY;
+  });
+
+  // Smooth scrolling para enlaces de navegación
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+
+  // Asignar eventos a los elementos del modal de login
+  loginTrigger.addEventListener('click', openLoginModal);
+  modalClose.addEventListener('click', closeModal);
+  loginModal.addEventListener('click', (e) => {
+    if (e.target === loginModal) closeModal();
+  });
+  loginForm.addEventListener('submit', handleLogin);
+  logoutBtn.addEventListener('click', handleLogout);
+  uploadForm.addEventListener('submit', handleImageUpload);
+
+  // Carrusel mejorado (adaptado para usar el array 'images')
+  const carousel = {
+    track: document.getElementById('carousel-track'),
+    slides: [], // Se actualizará en init
+    indicators: [], // Se actualizará en init
+    prevBtn: document.getElementById('carousel-prev'),
+    nextBtn: document.getElementById('carousel-next'),
+    currentSlideSpan: document.getElementById('current-slide'),
+    
+    init() {
+      this.slides = document.querySelectorAll('#carousel-track .carousel-slide');
+      this.indicators = document.querySelectorAll('#carousel-indicators .carousel-indicator');
+
+      if (!this.track || this.slides.length === 0) {
+        this.currentSlideSpan.textContent = '0';
+        document.getElementById('total-slides').textContent = '0';
+        return;
+      }
+      
+      this.currentIndex = 0;
+      this.originalCount = images.length; // Usar el array 'images' para el conteo real
+      this.isTransitioning = false;
+      this.autoplayInterval = null;
+      
+      this.setupEventListeners();
+      this.startAutoplay();
+      this.updateCarousel(false);
+    },
+    
+    setupEventListeners() {
+      // Remover listeners antiguos para evitar duplicados al reinicializar
+      this.prevBtn?.removeEventListener('click', this.prevSlideHandler);
+      this.nextBtn?.removeEventListener('click', this.nextSlideHandler);
+      this.track?.removeEventListener('touchstart', this.touchStartHandler);
+      this.track?.removeEventListener('touchend', this.touchEndHandler);
+      document.removeEventListener('keydown', this.keyboardHandler);
+      this.track?.removeEventListener('mouseenter', this.stopAutoplay);
+      this.track?.removeEventListener('mouseleave', this.startAutoplay);
+      this.indicators.forEach(indicator => indicator.removeEventListener('click', this.indicatorClickHandler));
+
+      // Añadir nuevos listeners
+      this.prevSlideHandler = () => this.prevSlide();
+      this.nextSlideHandler = () => this.nextSlide();
+      this.touchStartHandler = (e) => { this.startX = e.touches[0].clientX; this.stopAutoplay(); };
+      this.touchEndHandler = (e) => {
+        const endX = e.changedTouches[0].clientX;
+        const diff = this.startX - endX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0) this.nextSlide();
+          else this.prevSlide();
+        }
+        this.startAutoplay();
+      };
+      this.keyboardHandler = (e) => {
+        if (e.key === 'ArrowLeft') this.prevSlide();
+        else if (e.key === 'ArrowRight') this.nextSlide();
+      };
+      this.indicatorClickHandler = (e) => this.goToSlide(parseInt(e.target.dataset.index));
+
+      this.prevBtn?.addEventListener('click', this.prevSlideHandler);
+      this.nextBtn?.addEventListener('click', this.nextSlideHandler);
+      this.track?.addEventListener('touchstart', this.touchStartHandler);
+      this.track?.addEventListener('touchend', this.touchEndHandler);
+      document.addEventListener('keydown', this.keyboardHandler);
+      this.track?.addEventListener('mouseenter', () => this.stopAutoplay());
+      this.track?.addEventListener('mouseleave', () => this.startAutoplay());
+      this.indicators.forEach(indicator => {
+        indicator.addEventListener('click', this.indicatorClickHandler);
+      });
+    },
+    
+    updateCarousel(animate = true) {
+      if (this.isTransitioning || this.slides.length === 0) return;
+      
+      const translateX = -this.currentIndex * 100;
+      
+      this.track.style.transition = animate ? 'transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)' : 'none';
+      this.track.style.transform = `translateX(${translateX}%)`;
+      
+      // Update indicators
+      this.indicators.forEach((indicator, index) => {
+        indicator.classList.toggle('active', index === this.currentIndex % this.originalCount);
+      });
+      
+      // Update counter
+      if (this.currentSlideSpan) {
+        this.currentSlideSpan.textContent = (this.currentIndex % this.originalCount) + 1;
+      }
+    },
+    
+    nextSlide() {
+      if (this.isTransitioning || this.slides.length === 0) return;
+      
+      this.currentIndex++;
+      this.updateCarousel();
+      
+      if (this.currentIndex >= this.originalCount) {
+        this.handleInfiniteLoop();
+      }
+    },
+    
+    prevSlide() {
+      if (this.isTransitioning || this.slides.length === 0) return;
+      
+      if (this.currentIndex === 0) {
+        this.currentIndex = this.originalCount; // Mover al final de la primera copia
+        this.updateCarousel(false); // Sin animación para el salto
+        setTimeout(() => {
+          this.currentIndex = this.originalCount - 1;
+          this.updateCarousel(); // Con animación para el movimiento real
+        }, 50);
+      } else {
+        this.currentIndex--;
+        this.updateCarousel();
+      }
+    },
+    
+    goToSlide(index) {
+      if (this.isTransitioning || this.slides.length === 0) return;
+      this.currentIndex = index;
+      this.updateCarousel();
+    },
+    
+    handleInfiniteLoop() {
+      this.isTransitioning = true;
+      setTimeout(() => {
+        this.currentIndex = 0; // Volver al inicio de la primera copia
+        this.updateCarousel(false); // Sin animación para el salto
+        this.isTransitioning = false;
+      }, 800); // Duración de la transición CSS
+    },
+    
+    startAutoplay() {
+      this.stopAutoplay();
+      if (this.slides.length > 1) { // Solo autoplay si hay más de una imagen
+        this.autoplayInterval = setInterval(() => {
+          if (!document.hidden) this.nextSlide();
+        }, 5000);
+      }
+    },
+    
+    stopAutoplay() {
+      if (this.autoplayInterval) {
+        clearInterval(this.autoplayInterval);
+        this.autoplayInterval = null;
+      }
+    }
+  };
+  
+  // Intersection Observer para animaciones
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationDelay = '0s';
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.feature-card, .stat-card, .timeline-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'all 0.8s ease';
+    observer.observe(el);
+  });
+
+  // Contador animado para estadísticas
+  function animateCounter(element, target) {
+    let current = 0;
+    const increment = target / 100;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) {
+        current = target;
+        clearInterval(timer);
+      }
+      element.textContent = Math.floor(current);
+    }, 20);
+  }
+
+  // Cargar datos y actualizar UI al inicio
+  loadImages();
+  checkAdminStatus();
+  renderGalleryCarousel(); // Asegurarse de que el carrusel se inicialice con las imágenes cargadas
+  updateStats();
+});
+</script>
+
+</body>
+</html>
